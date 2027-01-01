@@ -1,0 +1,47 @@
+{
+  "id": "mak",
+  "name": "MÁK",
+  "version": "1.0.0",
+  "minGrodtVersion": "1.0.0",
+  "description": "Hungarian government securities (Magyar Állampapír): MÁK bonds valued by their own terms.",
+  "apiVersion": 2,
+  "providers": {
+    "allampapir": { "perMinute": 30, "perDay": 500 },
+    "akk": { "perMinute": 60, "perDay": 1000 }
+  },
+  "jobs": {
+    "catalog": { "scope": "system", "schedule": "0 6 * * *", "timeZone": "Europe/Budapest", "timeout": "120s" },
+    "coupons": { "scope": "owner", "schedule": "30 6 * * *", "timeZone": "Europe/Budapest", "timeout": "120s" }
+  },
+  "collections": {
+    "series": {
+      "shared": true,
+      "indexed": { "seen": "date", "name": "string", "type": "string", "maturity": "date" }
+    },
+    "prices": {
+      "shared": true,
+      "indexed": { "code": "string", "date": "date" }
+    },
+    "rates": {
+      "shared": true,
+      "indexed": { "name": "string", "validFrom": "date", "type": "string" }
+    },
+    "terms": {
+      "shared": true,
+      "indexed": { "name": "string", "type": "string", "maturity": "date" }
+    },
+    "purchases": {
+      "indexed": { "code": "string", "date": "date" }
+    },
+    "manual-prices": {
+      "indexed": { "code": "string", "date": "date" }
+    }
+  },
+  "instrumentKinds": {
+    "hu-gov-bond": { "valuation": "plugin", "panel": "holding", "assetClass": "bonds" }
+  },
+  "transactionEntries": {
+    "government-bond": { "label": "Government bond", "view": "catalog" },
+    "bond-sale": { "label": "Government bond sale", "view": "sales" }
+  }
+}
